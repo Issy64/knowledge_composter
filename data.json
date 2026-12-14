@@ -694,5 +694,13 @@
     "status": "new",
     "created_at": "2026-12-05T11:50:01+09:00",
     "last_tested_at": null
+  },
+  {
+    "term": "SAML対応IdP（Identity Provider）",
+    "summary": "SAML（Security Assertion Markup Language 2.0）という標準規格に沿ってユーザーを認証し、その結果を「アサーション」（署名付きのXML形式の認証証明）として発行するサービス。連携先のサービス（SP: Service Provider）は自分ではパスワードを確認せず、IdPが発行・署名したアサーションを検証してログインを許可する。この仕組みでSSO（シングルサインオン）が実現する。代表例は Microsoft Entra ID（旧 Azure AD）、Okta、Google Workspace、HENNGE One、Keycloak など。SPとIdPは事前にメタデータ（エンティティID・エンドポイントURL・署名用の証明書）を交換して信頼関係を作っておく。",
+    "how_to_use": "・SaaS導入の要件確認: 「社内のIdP（Entra IDなど）とSAMLでSSO連携できるか」を確かめる。SAML連携は上位プランだけで使えることが多く、見積もり時の確認ポイントにもなる。\n・自社サービスを企業に売るとき: 顧客から「SAML対応IdPでSSOしたい」と言われたら、自社はSP側として実装する（メタデータの交換、ACS URL＝アサーションの受け口の用意、署名の検証）。\n・トラブル対応: 「突然SSOでログインできなくなった」ときは、まずIdPの署名証明書の期限切れ（ローテーション漏れ）を疑い、次にSP側に登録した証明書やエンティティIDが一致しているかを確認する。\n・OIDCとの使い分け: 似た規格にOIDC（OpenID Connect）がある。企業向けSaaSのSSOではSAMLがよく使われ、モバイルアプリや最近のWebサービスではOIDCがよく使われる。",
+    "status": "new",
+    "created_at": "2026-12-14T09:32:31+09:00",
+    "last_tested_at": null
   }
 ]
